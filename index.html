@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus - Connect & Share</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.1/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Signup Page -->
+    <div id="signupPage" class="auth-container">
+        <div class="auth-box">
+            <div class="auth-left">
+                <h1>NEXUS</h1>
+                <p>Connect with friends and the world around you</p>
+            </div>
+            <div class="auth-right">
+                <h2>Create Account</h2>
+                <p>Join our community today</p>
+                <form id="signupForm">
+                    <div class="form-group">
+                        <label><i class="bi bi-person"></i> Full Name</label>
+                        <input type="text" class="form-control" id="signupName" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="bi bi-envelope"></i> Email Address</label>
+                        <input type="email" class="form-control" id="signupEmail" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="bi bi-lock"></i> Password</label>
+                        <input type="password" class="form-control" id="signupPassword" placeholder="Create a password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-person-plus"></i> Sign Up
+                    </button>
+                </form>
+                <div class="auth-switch">
+                    Already have an account? <a href="#" id="showLogin">Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="loginPage" class="auth-container hidden">
+        <div class="auth-box">
+            <div class="auth-right">
+                <h2>Welcome Back!</h2>
+                <p>Login to your account</p>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label><i class="bi bi-envelope"></i> Email Address</label>
+                        <input type="email" class="form-control" id="loginEmail" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="bi bi-lock"></i> Password</label>
+                        <input type="password" class="form-control" id="loginPassword" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-box-arrow-in-right"></i> Login
+                    </button>
+                </form>
+                <div class="auth-switch">
+                    Don't have an account? <a href="#" id="showSignup">Sign Up</a>
+                </div>
+            </div>
+            <div class="auth-left">
+                <h1>NEXUS</h1>
+                <p>Your social universe awaits</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="appContainer" class="app-container">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="logo" id="logoBtn">NEXUS</div>
+            <div class="nav-actions">
+                <div class="user-info" id="userInfoBtn">
+                    <div class="user-avatar" id="navAvatar"></div>
+                    <span id="navUsername"></span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Sidebar -->
+            <div class="sidebar">
+                <div class="sidebar-item active" data-page="home">
+                    <i class="bi bi-house-door-fill"></i>
+                    <span>Home</span>
+                </div>
+                <div class="sidebar-item" data-page="dashboard">
+                    <i class="bi bi-grid-fill"></i>
+                    <span>Dashboard</span>
+                </div>
+                <div class="sidebar-item" data-page="profile">
+                    <i class="bi bi-person-fill"></i>
+                    <span>Profile</span>
+                </div>
+                <div class="sidebar-item" data-page="settings">
+                    <i class="bi bi-gear-fill"></i>
+                    <span>Settings</span>
+                </div>
+                <div class="sidebar-item" id="logoutBtn">
+                    <i class="bi bi-box-arrow-right"></i>
+                    <span>Logout</span>
+                </div>
+            </div>
+
+            <!-- Feed -->
+            <div id="homePage" class="feed">
+                <div class="create-post-card">
+                    <div class="create-post-header">
+                        <div class="user-avatar" id="postAvatar"></div>
+                        <textarea class="post-textarea" id="postContent" placeholder="What's on your mind?"></textarea>
+                    </div>
+                    <input type="text" class="form-control" id="postImageUrl" placeholder="Image URL (optional)" style="margin-bottom: 15px;">
+                    <div class="post-actions">
+                        <button class="btn btn-primary" id="createPostBtn">
+                            <i class="bi bi-send-fill"></i> Post
+                        </button>
+                    </div>
+                </div>
+
+                <div id="postsContainer"></div>
+            </div>
+
+            <!-- Dashboard -->
+            <div id="dashboardPage" class="dashboard">
+                <div class="dashboard-grid">
+                    <div class="stat-card" style="background: #ab33de;">
+                        <!-- <i class="bi bi-file-post-fill"></i> -->
+                        <h3 id="totalPosts">0</h3>
+                        <p>Total Posts</p>
+                    </div>
+                    <div class="stat-card" style="background: #ff4747;">
+                        <!-- <i class="bi bi-heart-fill"></i> -->
+                        <h3 id="totalLikes">0</h3>
+                        <p>Likes Received</p>
+                    </div>
+                    <div class="stat-card" style="background: #07bf4e;">
+                        <!-- <i class="bi bi-people-fill"></i> -->
+                        <h3 id="totalFollowers">0</h3>
+                        <p>Followers</p>
+                    </div>
+                </div>
+
+                <div class="widget">
+                    <div class="widget-header">Your Posts</div>
+                    <div id="userPostsContainer"></div>
+                </div>
+            </div>
+
+            <!-- Profile Page -->
+            <div id="profilePage" class="profile-page">
+                <div class="profile-header">
+                    <h2 id="profileName"></h2>
+                    <p id="profileEmail"></p>
+                    <div class="profile-avatar-large" id="profileAvatar"></div>
+                </div>
+                <div class="profile-stats">
+                    <div class="stat">
+                        <div class="stat-number" id="profilePosts">0</div>
+                        <div class="stat-label">Posts</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number" id="profileLikes">0</div>
+                        <div class="stat-label">Likes</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number" id="profileFollowers">0</div>
+                        <div class="stat-label">Followers</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div id="settingsPage" class="settings-page">
+                <div class="settings-section">
+                    <h3>Account Settings</h3>
+                    <form id="settingsForm">
+                        <div class="form-group">
+                            <label><i class="bi bi-person"></i> Username</label>
+                            <input type="text" class="form-control" id="settingsName" placeholder="Your name">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="bi bi-envelope"></i> Email (Read-only)</label>
+                            <input type="email" class="form-control" id="settingsEmail" readonly style="opacity: 0.6;">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="bi bi-lock"></i> New Password</label>
+                            <input type="password" class="form-control" id="settingsPassword" placeholder="Leave empty to keep current">
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle-fill"></i> Save Changes
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right Sidebar -->
+            <div class="right-sidebar">
+                <div class="widget">
+                    <div class="search-box">
+                        <input type="text" class="search-input" id="searchInput" placeholder="Search posts...">
+                        <i class="bi bi-search search-icon"></i>
+                    </div>
+                </div>
+
+                <div class="widget">
+                    <div class="widget-header">Filters</div>
+                    <div class="filter-btns">
+                        <button class="filter-btn active" data-filter="latest">
+                            <i class="bi bi-clock"></i> Latest
+                        </button>
+                        <button class="filter-btn" data-filter="oldest">
+                            <i class="bi bi-clock-history"></i> Oldest
+                        </button>
+                        <button class="filter-btn" data-filter="popular">
+                            <i class="bi bi-fire"></i> Popular
+                        </button>
+                    </div>
+                </div>
+
+                <div class="widget">
+                    <div class="widget-header">Trending</div>
+                    <div style="color: var(--text-light); line-height: 1.8;">
+                        <p><strong>#WebDevelopment</strong></p>
+                        <p><strong>#JavaScript</strong></p>
+                        <p><strong>#Coding</strong></p>
+                        <p><strong>#NexusSocial</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div class="mobile-nav">
+            <div class="mobile-nav-item active" data-page="home">
+                <i class="bi bi-house-door-fill"></i>
+                <span>Home</span>
+            </div>
+            <div class="mobile-nav-item" data-page="dashboard">
+                <i class="bi bi-grid-fill"></i>
+                <span>Dashboard</span>
+            </div>
+            <div class="mobile-nav-item" data-page="profile">
+                <i class="bi bi-person-fill"></i>
+                <span>Profile</span>
+            </div>
+            <div class="mobile-nav-item" data-page="settings">
+                <i class="bi bi-gear-fill"></i>
+                <span>Settings</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Post Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Post</h3>
+                <button class="close-modal" id="closeEditModal">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+            <textarea class="post-textarea" id="editPostContent" placeholder="What's on your mind?"></textarea>
+            <input type="text" class="form-control" id="editPostImageUrl" placeholder="Image URL (optional)" style="margin: 15px 0;">
+            <button class="btn btn-primary" id="saveEditBtn">Save Changes
+            </button>
+        </div>
+    </div>
+</body>
+<script src="app.js"></script>
+</html>
